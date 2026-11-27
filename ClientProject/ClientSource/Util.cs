@@ -233,7 +233,7 @@ namespace SoundproofWalls
         {
             if (door != null)
             {
-                if (!ConfigManager.Config.TraverseWaterDucts && door.Item.HasTag("ductblock"))
+                if (!ConfigManager.Config.TraverseWaterDucts && door.Item.HasTag("ductblock".ToIdentifier()))
                 {
                     return true;
                 }

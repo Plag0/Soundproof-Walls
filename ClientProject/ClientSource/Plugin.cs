@@ -157,9 +157,8 @@ namespace SoundproofWalls
             // StartRound postfix patch.
             // Needed to set up the first hydrophone switches after terminals have loaded in.
             harmony.Patch(
-                typeof(GameSession).GetMethod(nameof(GameSession.StartRound), new Type[] { typeof(LevelData), typeof(bool), typeof(SubmarineInfo), typeof(SubmarineInfo) }),
-                null,
-                new HarmonyMethod(typeof(Plugin).GetMethod(nameof(SPW_StartRound))));
+                original: typeof(GameSession).GetMethod(nameof(GameSession.StartRound), new Type[] { typeof(LevelData), typeof(bool) }),
+                postfix: new HarmonyMethod(typeof(Plugin).GetMethod(nameof(SPW_StartRound))));
 
             // SoundManager_ReleaseResources postfix.
             // For disposing EfxAudioManager safely with context and releasing and clearing the pool of ExtendedOggSound buffers.
@@ -821,7 +820,7 @@ namespace SoundproofWalls
             }
 
             // Attenuate other sounds when players speak.
-            if ((client.VoipSound.CurrentAmplitude * client.VoipSound.Gain * GameMain.SoundManager.GetCategoryGainMultiplier("voip")) > 0.1f)
+            if ((client.VoipSound.CurrentAmplitude * client.VoipSound.Gain * GameMain.SoundManager.GetCategoryGainMultiplier("voip".ToIdentifier())) > 0.1f)
             {
                 if (clientAlive)
                 {
@@ -1430,7 +1429,7 @@ namespace SoundproofWalls
                 }
                 if (__instance.loopingSoundChannel == null || !__instance.loopingSoundChannel.IsPlaying)
                 {
-                    float volume = __instance.GetSoundVolume(itemSound);
+                    float volume = itemSound.RoundSound.GetSoundVolume(__instance);
                     if (volume <= 0.0001f) { return false; }
                     __instance.loopingSound = itemSound;
                     __instance.loopingSoundChannel = SoundPlayer.PlaySound(__instance.loopingSound.RoundSound, position, volume: 0.01f, hullGuess: __instance.item.CurrentHull);
@@ -1454,7 +1453,7 @@ namespace SoundproofWalls
             }
             else
             {
-                float volume = __instance.GetSoundVolume(itemSound);
+                float volume = itemSound.RoundSound.GetSoundVolume(__instance);
                 if (volume <= 0.0001f) { return false; }
                 var channel = SoundPlayer.PlaySound(itemSound.RoundSound, position, volume, hullGuess: __instance.item.CurrentHull);
                 if (channel != null) { __instance.playingOneshotSoundChannels.Add(channel); }
@@ -1500,7 +1499,7 @@ namespace SoundproofWalls
                 }
 
                 if (Vector3.DistanceSquared(GameMain.SoundManager.ListenerPosition, new Vector3(__instance.item.WorldPosition, 0.0f)) > range * range ||
-                    (__instance.GetSoundVolume(__instance.loopingSound)) <= 0.0001f)
+                    (__instance.loopingSound.RoundSound.GetSoundVolume(__instance)) <= 0.0001f)
                 {
                     if (__instance.loopingSoundChannel != null)
                     {
@@ -1767,9 +1766,32 @@ namespace SoundproofWalls
                     //something playing -> mute it first
                     if (SoundPlayer.musicChannel[i] != null && SoundPlayer.musicChannel[i].IsPlaying)
                     {
-                        SoundPlayer.musicChannel[i].Gain = MathHelper.Lerp(SoundPlayer.musicChannel[i].Gain, 0.0f, SoundPlayer.MusicLerpSpeed * deltaTime);
-                        if (sidechaining) { SoundPlayer.musicChannel[i].Gain *= 1 - (Sidechain.SidechainMultiplier * config.SidechainIntensityMaster * config.SidechainMusicMultiplier); }
-                        if (SoundPlayer.musicChannel[i].Gain < 0.01f) { SoundPlayer.DisposeMusicChannel(i); }
+                        if (SoundPlayer.switchMusicImmediately)
+                        {
+                            if (sidechaining)
+                            {
+                                SoundPlayer.musicChannel[i].Gain *= 1 - (Sidechain.SidechainMultiplier * config.SidechainIntensityMaster * config.SidechainMusicMultiplier);
+                                if (SoundPlayer.musicChannel[i].Gain < 0.01f) { SoundPlayer.DisposeMusicChannel(i, fadeOut: false); }
+                            }
+                            else
+                            {
+                                //let the sound manager fade it out quickly in the background, so the new clip can start right away
+                                SoundPlayer.DisposeMusicChannel(i, fadeOut: true);
+                            }
+                        }
+                        else
+                        {
+                            if (sidechaining)
+                            {
+                                SoundPlayer.musicChannel[i].Gain *= 1 - (Sidechain.SidechainMultiplier * config.SidechainIntensityMaster * config.SidechainMusicMultiplier);
+                                if (SoundPlayer.musicChannel[i].Gain < 0.01f) { SoundPlayer.DisposeMusicChannel(i, fadeOut: false); }
+                            }
+                            else
+                            {
+                                SoundPlayer.musicChannel[i].Gain = MathHelper.Lerp(SoundPlayer.musicChannel[i].Gain, 0.0f, SoundPlayer.MusicLerpSpeed * deltaTime);
+                                if (SoundPlayer.musicChannel[i].Gain < 0.01f) { SoundPlayer.DisposeMusicChannel(i); }
+                            }
+                        }
                     }
                     //Channel free now, start playing the correct clip
                     if (SoundPlayer.currentMusic[i] == null || (SoundPlayer.musicChannel[i] == null || !SoundPlayer.musicChannel[i].IsPlaying))
@@ -1812,7 +1834,7 @@ namespace SoundproofWalls
                     if (sidechaining) { SoundPlayer.musicChannel[i].Gain *= 1 - (Sidechain.SidechainMultiplier * config.SidechainIntensityMaster * config.SidechainMusicMultiplier); }
                 }
             }
-
+            SoundPlayer.switchMusicImmediately = false;
             // Replace method. Sigh.
             return false;
         }
@@ -2413,7 +2435,7 @@ namespace SoundproofWalls
                 ChannelInfo channelInfo = ChannelInfoManager.EnsureUpdateChannelInfo(loopingChannel, itemComp: instance);
                 if (channelInfo.Ignored) 
                 {
-                    float targetGain = instance.GetSoundVolume(loopingSound);
+                    float targetGain = loopingSound.RoundSound.GetSoundVolume(instance);
                     float gainDiff = targetGain - loopingChannel.Gain;
                     loopingChannel.Gain += Math.Abs(gainDiff) < 0.1f ? gainDiff : Math.Sign(gainDiff) * 0.1f;
                 }
@@ -2507,7 +2529,7 @@ namespace SoundproofWalls
                     
                     var item = statusEffect.soundEmitter as Item;
                     Vector3? worldPos = new Vector3(statusEffect.soundEmitter.WorldPosition, 0.0f);
-                    if (item != null && item.Equipper != null && item.HasTag("deepdiving"))
+                    if (item != null && item.Equipper != null && item.HasTag("deepdiving".ToIdentifier()))
                     {
                         if (item.Equipper == Character.Controlled && LightManager.ViewTarget as Character == Character.Controlled)
                         {
@@ -2531,7 +2553,7 @@ namespace SoundproofWalls
         {
             var item = __instance.soundEmitter as Item;
             var soundChannel = __instance.soundChannel;
-            if (item != null && soundChannel != null && item.Equipper != null && item.HasTag("deepdiving"))
+            if (item != null && soundChannel != null && item.Equipper != null && item.HasTag("deepdiving".ToIdentifier()))
             {
                 if (item.Equipper == Character.Controlled && LightManager.ViewTarget as Character == Character.Controlled)
                 {

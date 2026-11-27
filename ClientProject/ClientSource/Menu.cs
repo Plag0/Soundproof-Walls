@@ -1081,9 +1081,8 @@ namespace SoundproofWalls
                 return true;
             };
 
-            textBox.OnTextChangedDelegate = (sender, e) =>
+            textBox.OnTextChanged += (sender, text) =>
             {
-                textBox.SetText(textBox.Text, store: true);
                 updateSize();
 
                 try
@@ -1207,14 +1206,13 @@ namespace SoundproofWalls
                 return true;
             };
 
-            textBox.OnTextChangedDelegate = (sender, e) =>
+            textBox.OnTextChanged += (sender, text) =>
             {
-                textBox.SetText(textBox.Text, store: true);
                 updateSize();
 
                 try
                 {
-                    var deserializedList = JsonSerializer.Deserialize<List<CustomSound>>(textBox.Text) ?? new List<CustomSound>();
+                    var deserializedList = JsonSerializer.Deserialize<List<CustomSound>>(text) ?? new List<CustomSound>();
                     var newSet = new HashSet<CustomSound>(deserializedList, getter(unsavedModdedCustomSounds).Comparer);
                     setter(newSet);
                     label.TextColor = GUIStyle.TextColorNormal;

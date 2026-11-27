@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<Import Project="..\SharedProject\SharedProject.projitems" Label="Shared" />
-	<Import Project="../Build.props"/>
+	<Import Project="../Build.props" />
 
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
 		<DefineConstants>TRACETRACE;CLIENT;WINDOWS</DefineConstants>
@@ -12,17 +12,10 @@
 		<TreatWarningsAsErrors>False</TreatWarningsAsErrors>
 	</PropertyGroup>
 
-	<ItemGroup>
-		<Reference Include="Barotrauma">
-			<HintPath>..\Refs\Windows\Barotrauma.dll</HintPath>
-		</Reference>
-		<Reference Include="BarotraumaCore">
-			<HintPath>..\Refs\Windows\BarotraumaCore.dll</HintPath>
-		</Reference>
-		<Reference Include="MonoGame.Framework.Windows.NetStandard">
-			<HintPath>..\Refs\MonoGame.Framework.Windows.NetStandard.dll</HintPath>
-		</Reference>
-	</ItemGroup>
+	<PropertyGroup>
+		<PlatformName>Windows</PlatformName>
+		<BuildTarget>Client</BuildTarget>
+	</PropertyGroup>
 
 	<Target Name="CopyFiles" AfterTargets="Build">
 		<ItemGroup>
@@ -32,4 +25,9 @@
 		<Copy SourceFiles="@(Assemblies)" DestinationFiles="$(ModDeployDir)bin\Client\Windows\$(TargetName).dll" />
 		<Copy SourceFiles="@(DepsFiles)" DestinationFiles="$(ModDeployDir)bin\Client\Windows\$(TargetName).deps.json" />
 	</Target>
+
+	<ItemGroup>
+	  <PackageReference Update="Barotrauma.ReferenceAssemblies.Libraries" Version="1.15.33.2" />
+	  <PackageReference Update="Barotrauma.ReferenceAssemblies.Vanilla.Publicized" Version="1.15.33.2" />
+	</ItemGroup>
 </Project>

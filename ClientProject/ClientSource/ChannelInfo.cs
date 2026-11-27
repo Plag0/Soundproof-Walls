@@ -1027,7 +1027,7 @@ namespace SoundproofWalls
             float currentGain = startGain;
             if (ItemComp?.loopingSound != null)
             {
-                currentGain = ItemComp.GetSoundVolume(ItemComp.loopingSound);
+                currentGain = ItemComp.loopingSound.RoundSound.GetSoundVolume(ItemComp);
             }
             Math.Clamp(currentGain, 0, 1);
 
@@ -1673,7 +1673,7 @@ namespace SoundproofWalls
         {
             while (item?.ParentInventory != null)
             {
-                if (item.ParentInventory.Owner is Item parent && parent.HasTag("container"))
+                if (item.ParentInventory.Owner is Item parent && parent.HasTag("container".ToIdentifier()))
                 {
                     return true;
                 }

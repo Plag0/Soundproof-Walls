@@ -1,18 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-	<ItemGroup>
-		<Reference Include="DedicatedServer">
-			<HintPath>..\Refs\Linux\DedicatedServer.dll</HintPath>
-		</Reference>
-		<Reference Include="BarotraumaCore">
-			<HintPath>..\Refs\Linux\BarotraumaCore.dll</HintPath>
-		</Reference>
-		<Reference Include="MonoGame.Framework.Linux.NetStandard">
-			<HintPath>..\Refs\MonoGame.Framework.Linux.NetStandard.dll</HintPath>
-		</Reference>
-	</ItemGroup>
+	<PropertyGroup>
+		<PlatformName>Linux</PlatformName>
+		<BuildTarget>Server</BuildTarget>
+	</PropertyGroup>
 
 	<Import Project="..\SharedProject\SharedProject.projitems" Label="Shared" />
-	<Import Project="../Build.props"/>
+	<Import Project="../Build.props" />
 
 	<PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
 		<DefineConstants>TRACE;SERVER;LINUX</DefineConstants>
@@ -30,5 +23,10 @@
 		<Copy SourceFiles="@(Assemblies)" DestinationFiles="$(ModDeployDir)bin\Server\Linux\$(TargetName).dll" />
 		<Copy SourceFiles="@(DepsFiles)" DestinationFiles="$(ModDeployDir)bin\Server\Linux\$(TargetName).deps.json" />
 	</Target>
+
+	<ItemGroup>
+	  <PackageReference Update="Barotrauma.ReferenceAssemblies.Libraries" Version="1.15.33.2" />
+	  <PackageReference Update="Barotrauma.ReferenceAssemblies.Vanilla.Publicized" Version="1.15.33.2" />
+	</ItemGroup>
 
 </Project>

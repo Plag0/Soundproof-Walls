@@ -51,7 +51,7 @@ namespace SoundproofWalls
 
                 if (isFirstConfig && ReceivedConfig)
                 {
-                    string updaterName = ModUtils.Client.ClientList.FirstOrDefault(client => client.SessionId == configSenderId)?.Name ?? "unknown";
+                    string updaterName = GameMain.NetworkMember.ConnectedClients.FirstOrDefault(client => client.SessionId == configSenderId)?.Name ?? "unknown";
                     LuaCsLogger.Log($"[Soundproof Walls][Server] Sync server started with config from \"{updaterName}\"", Color.LimeGreen);
                 }
             });
@@ -61,7 +61,7 @@ namespace SoundproofWalls
             {
                 IReadMessage msg = (IReadMessage)args[0];
                 byte requesterId = msg.ReadByte();
-                Client? requesterClient = ModUtils.Client.ClientList.FirstOrDefault(client => client.SessionId == requesterId);
+                Client? requesterClient = GameMain.NetworkMember.ConnectedClients.FirstOrDefault(client => client.SessionId == requesterId);
 
                 if (requesterClient == null) { return; }
 
@@ -86,7 +86,7 @@ namespace SoundproofWalls
                 if (!ReceivedConfig && Timing.TotalTime > LastConfigRequestTime + 10)
                 {
                     LastConfigRequestTime = (float)Timing.TotalTime;
-                    foreach (Client client in ModUtils.Client.ClientList)
+                    foreach (Client client in GameMain.NetworkMember.ConnectedClients)
                     {
                         if (client.Connection == GameMain.Server.OwnerConnection || client.HasPermission(ClientPermissions.Ban))
                         {

@@ -1,33 +1,31 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-    <ItemGroup>
-      <Reference Include="Barotrauma">
-        <HintPath>..\Refs\Linux\Barotrauma.dll</HintPath>
-      </Reference>
-      <Reference Include="BarotraumaCore">
-        <HintPath>..\Refs\Linux\BarotraumaCore.dll</HintPath>
-      </Reference>
-      <Reference Include="MonoGame.Framework.Linux.NetStandard">
-        <HintPath>..\Refs\MonoGame.Framework.Linux.NetStandard.dll</HintPath>
-      </Reference>
-    </ItemGroup>
-    
-    <Import Project="..\SharedProject\SharedProject.projitems" Label="Shared" />
-    <Import Project="../Build.props"/>
-    
-    <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
-      <DefineConstants>TRACE;CLIENT;LINUX</DefineConstants>
-    </PropertyGroup>
-    
-    <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
-      <DefineConstants>TRACE;CLIENT;LINUX</DefineConstants>
-    </PropertyGroup>
-    
-    <Target Name="CopyFiles" AfterTargets="Build">
-        <ItemGroup>
-            <Assemblies Include="$(TargetDir)$(TargetName).dll" />
-            <DepsFiles Include="$(TargetDir)$(TargetName).deps.json" />
-        </ItemGroup>
-        <Copy SourceFiles="@(Assemblies)" DestinationFiles="$(ModDeployDir)bin\Client\Linux\$(TargetName).dll" />
-        <Copy SourceFiles="@(DepsFiles)" DestinationFiles="$(ModDeployDir)bin\Client\Linux\$(TargetName).deps.json" />
-    </Target>
+	<PropertyGroup>
+		<PlatformName>Linux</PlatformName>
+		<BuildTarget>Client</BuildTarget>
+	</PropertyGroup>
+
+	<Import Project="..\SharedProject\SharedProject.projitems" Label="Shared" />
+	<Import Project="../Build.props" />
+
+	<PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+		<DefineConstants>TRACE;CLIENT;LINUX</DefineConstants>
+	</PropertyGroup>
+
+	<PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+		<DefineConstants>TRACE;CLIENT;LINUX</DefineConstants>
+	</PropertyGroup>
+
+	<Target Name="CopyFiles" AfterTargets="Build">
+		<ItemGroup>
+			<Assemblies Include="$(TargetDir)$(TargetName).dll" />
+			<DepsFiles Include="$(TargetDir)$(TargetName).deps.json" />
+		</ItemGroup>
+		<Copy SourceFiles="@(Assemblies)" DestinationFiles="$(ModDeployDir)bin\Client\Linux\$(TargetName).dll" />
+		<Copy SourceFiles="@(DepsFiles)" DestinationFiles="$(ModDeployDir)bin\Client\Linux\$(TargetName).deps.json" />
+	</Target>
+
+	<ItemGroup>
+	  <PackageReference Update="Barotrauma.ReferenceAssemblies.Libraries" Version="1.15.33.2" />
+	  <PackageReference Update="Barotrauma.ReferenceAssemblies.Vanilla.Publicized" Version="1.15.33.2" />
+	</ItemGroup>
 </Project>

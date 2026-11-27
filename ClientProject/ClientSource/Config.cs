@@ -72,10 +72,10 @@ namespace SoundproofWalls
         public float DynamicReverbAreaSizeMultiplier { get; set; } = 1.0f;
         public float DynamicReverbWetRoomAreaSizeMultiplier { get; set; } = 1.5f;
         public float DynamicReverbOutpostAreaSizeMultiplier { get; set; } = 0.25f;
-        public float DynamicReverbAirTargetGain { get; set; } = 0.30f;
+        public float DynamicReverbAirTargetGain { get; set; } = 0.23f;
         public float DynamicReverbAirDurationMultiplier { get; set; } = 1.0f;
         public float DynamicReverbAirGainHf { get; set; } = 0.3f;
-        public float DynamicReverbWaterTargetGain { get; set; } = 0.55f;
+        public float DynamicReverbWaterTargetGain { get; set; } = 0.42f;
         public float DynamicReverbWaterDiffusion { get; set; } = 0.25f;
         public float DynamicReverbWaterDurationMultiplier { get; set; } = 1.0f;
         public float DynamicReverbWaterGainHf { get; set; } = 0.04f;
@@ -83,7 +83,7 @@ namespace SoundproofWalls
         public float DyanmicReverbWaterAmplitudeThreshold { get; set; } = 0.82f; // The necessary amplitude * gain needed for a non "loud" source to have reverb applied in water.
         public bool LoudSoundDistortionAirEnabled { get; set; } = true;
         public float LoudSoundDistortionAirMaxMuffleThreshold { get; set; } = 0.5f;
-        public float LoudSoundDistortionAirTargetGain { get; set; } = 0.22f;
+        public float LoudSoundDistortionAirTargetGain { get; set; } = 0.28f;
         public float LoudSoundDistortionAirTargetEdge { get; set; } = 0.34f;
         public int LoudSoundDistortionAirTargetFrequency { get; set; } = 250; // The frequencies targeted by the distortion
         public int LoudSoundDistortionAirLowpassFrequency { get; set; } = 24000; // The frequencies allowed through post-distortion
@@ -183,7 +183,7 @@ namespace SoundproofWalls
         public bool SidechainingEnabled { get; set; } = true;
         public bool SidechainMusic { get; set; } = true;
         public bool SidechainLocal { get; set; } = true;
-        public bool SidechainRadio { get; set; } = true;
+        public bool SidechainRadio { get; set; } = false;
         public float SidechainIntensityMaster { get; set; } = 1f;
         public float SidechainReleaseMaster { get; set; } = 0;
         public float SidechainReleaseCurve { get; set; } = 0.4f;
@@ -234,7 +234,7 @@ namespace SoundproofWalls
         public bool HydrophoneMovementSounds { get; set; } = true;
         public bool HydrophoneHearEngine { get; set; } = true;
         public bool HydrophoneHearIntoStructures { get; set; } = true;
-        public bool HydrophoneMuffleSelf { get; set; } = true;
+        public bool HydrophoneMuffleSelf { get; set; } = false;
         public bool HydrophoneMuffleAmbience { get; set; } = true;
         public bool HydrophoneLegacySwitch { get; set; } = false;
         public int HydrophoneSoundRange { get; set; } = 9_500; // In cm. Making this greater than 10k is problematic because you can hear if any creatures are in range of your sonar before pinging.

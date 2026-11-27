@@ -476,7 +476,7 @@ namespace SoundproofWalls
                 Vector2 diff = gap.WorldPosition - listenerPos;
                 if (Math.Abs(diff.X) < SoundPlayer.FlowSoundRange && Math.Abs(diff.Y) < SoundPlayer.FlowSoundRange)
                 {
-                    if (gap.Open < 0.01f || gap.LerpedFlowForce.LengthSquared() < 100.0f || !ConfigManager.Config.FlowSoundsTraverseWaterDucts && gap.ConnectedDoor?.Item != null && gap.ConnectedDoor.Item.HasTag("ductblock")) { continue; }
+                    if (gap.Open < 0.01f || gap.LerpedFlowForce.LengthSquared() < 100.0f || !ConfigManager.Config.FlowSoundsTraverseWaterDucts && gap.ConnectedDoor?.Item != null && gap.ConnectedDoor.Item.HasTag("ductblock".ToIdentifier())) { continue; }
 
                     float gapFlow = Math.Abs(gap.LerpedFlowForce.X) + Math.Abs(gap.LerpedFlowForce.Y) * 2.5f;
                     if (!gap.IsRoomToRoom) { gapFlow *= 2.0f; }

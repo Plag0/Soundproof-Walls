@@ -250,7 +250,7 @@
             if (gap.ConnectedDoor != null)
             {
                 // Block traversal through water ducts if configured.
-                if (!ConfigManager.Config.TraverseWaterDucts && gap.ConnectedDoor.Item.HasTag("ductblock"))
+                if (!ConfigManager.Config.TraverseWaterDucts && gap.ConnectedDoor.Item.HasTag("ductblock".ToIdentifier()))
                 {
                     return float.MaxValue;
                 }

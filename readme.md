@@ -22,29 +22,7 @@ git clone https://github.com/Plag0/Soundproof-Walls.git
 
 Alternatively, click the green "Code" button at the top of the GitHub page and select "Download ZIP", then extract its contents wherever you want.
 
-### 3. Set Up References
-
-To compile correctly, you need external references:
-
-1. Inside the `Soundproof-Walls` directory you just downloaded, create a folder called `Refs`. The file structure should look like:
-```
-Soundproof-Walls/
-├── Assets/
-├── ClientProject/
-├── Refs/
-├── ServerProject/
-├── SharedProject/
-├── Soundproof Walls.sln
-└── ... (other files)
-```
-
-2. Download the latest `luacsforbarotrauma_refs.zip` file from the [LuaCsForBarotrauma Releases page](https://github.com/evilfactory/LuaCsForBarotrauma/releases/download/latest/luacsforbarotrauma_refs.zip).
-
-3. Extract all contents from the ZIP into the `Refs` folder.
-
-4. Navigate to your Barotrauma installation directory, locate `NVorbis.dll`, and copy it into the `Refs` folder.
-
-### 4. Build the Project
+### 3. Build the Project
 
 1. Open the `Build.props` file inside the `Soundproof-Walls` directory with any text editor, and change the value between the `ModDeployDir` tags to point to your system’s `Barotrauma/LocalMods` folder. For Windows users, this may already be set correctly if Barotrauma is installed on your C: drive.
 
@@ -60,13 +38,12 @@ You can safely ignore any build warnings. If there are any errors, refer to the 
 
 ## In-Game Usage
 
-1. Subscribe to [Lua For Barotrauma](https://steamcommunity.com/sharedfiles/filedetails/?id=2559634234) and follow the instructions in the description to install client-side Lua.
+1. Subscribe to [Lua For Barotrauma](https://steamcommunity.com/sharedfiles/filedetails/?id=2559634234) and enable it in your mod list.
 
-2. Launch Barotrauma. If client-side Lua has been installed correctly, you will see red text saying "LuaCsForBarotrauma active" in the top left of your menu screen.
+2. Enable Soundproof Walls in your mod list.
 
-3. Navigate to your mods list and enable Soundproof Walls. If there are two copies of the mod, choose the one with the grey pencil icon.
-
-4. Play the game and enjoy! If you're hosting a multiplayer session, any player joining will automatically download and use your local version of the mod.
+3. Play the game and enjoy!
+Note: after Barotrauma's “DLC Companion Update”, if hosting a multiplayer session with an unpublished C# mod, joining players may not be able to download and use your local version of the mod.
 
 ## Troubleshooting
 
